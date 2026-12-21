@@ -1,8 +1,10 @@
 ﻿// Orbit Browser static site interactions.
 // Set your real download URLs here (GitHub Releases is recommended).
+// Files sit next to index.html in the repo root (same names as on GitHub),
+// so relative links work on both GitHub Pages and Vercel.
 const DOWNLOADS = {
-  exe: "https://github.com/mygame-creator/orbit/Orbit_Browser_Setup.exe",
-  apk: "https://github.com/mygame-creator/orbit/Orbit_Browser_APK.exe",
+  exe: "./Orbit_Browser_Setup.exe",
+  apk: "./Orbit_Browser_APK.apk",
 };
 
 const userAgent = navigator.userAgent || "";
