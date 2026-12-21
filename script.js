@@ -1,8 +1,8 @@
 ﻿// Orbit Browser static site interactions.
 // Set your real download URLs here (GitHub Releases is recommended).
 const DOWNLOADS = {
-  exe: "https://github.com/mygame-creator/orbit/Orbit Browser Setup.exe",
-  apk: "https://github.com/mygame-creator/orbit/Orbit Browser APK.exe",
+  exe: "https://github.com/mygame-creator/orbit/Orbit_Browser_Setup.exe",
+  apk: "https://github.com/mygame-creator/orbit/Orbit_Browser_APK.exe",
 };
 
 const userAgent = navigator.userAgent || "";
