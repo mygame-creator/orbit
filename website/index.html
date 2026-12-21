@@ -1,0 +1,292 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Orbit Browser — a fast, customizable Tauri browser with Chrome-style tabs, Opera-style sidebar, built-in ad blocking, and your own themes." />
+  <meta name="theme-color" content="#080912" />
+  <meta property="og:title" content="Orbit Browser" />
+  <meta property="og:description" content="Make the browser yours. Custom tabs, sidebar apps, ad blocking, themes, and profiles." />
+  <meta property="og:image" content="assets/icon-512.png" />
+  <title>Orbit Browser — Make the browser yours</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Orbit Browser home">
+      <img src="assets/icon.png" alt="" class="brand-icon" width="36" height="36" />
+      <span class="brand-name">Orbit <span class="brand-accent">Browser</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#customize">Customize</a>
+      <a href="#download">Download</a>
+      <a class="nav-cta" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#features">Features</a>
+    <a href="#customize">Customize</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Built with Tauri + Rust</p>
+      <h1>Make the browser<br /><span class="gradient-text">yours.</span></h1>
+      <p class="hero-sub">
+        Orbit is a fast, beautiful desktop browser with Chrome-style tabs, an Opera-style sidebar,
+        built-in ad blocking, and deep customization — without the bloat.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+        <a class="btn btn-ghost" href="#features">See features</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>v0.1.0</strong> release</span>
+        <span class="meta-sep"></span>
+        <span>Windows desktop</span>
+        <span class="meta-sep"></span>
+        <span>Android APK</span>
+      </div>
+
+      <div class="browser-mock" aria-label="Orbit Browser preview">
+        <div class="mock-window">
+          <div class="mock-titlebar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-tabs">
+              <div class="mock-tab active">
+                <span class="mock-tab-dot" style="--dot:#ff2d95"></span>
+                <span>New Tab</span>
+                <span class="mock-tab-x">×</span>
+              </div>
+              <div class="mock-tab">
+                <span class="mock-tab-dot" style="--dot:#2ce8c3"></span>
+                <span>YouTube</span>
+              </div>
+              <div class="mock-tab dim">
+                <span class="mock-tab-dot" style="--dot:#7b8cff"></span>
+                <span>GitHub</span>
+              </div>
+              <div class="mock-tab-plus">+</div>
+            </div>
+            <div class="mock-win-controls">
+              <span></span><span></span><span class="close"></span>
+            </div>
+          </div>
+          <div class="mock-toolbar">
+            <div class="mock-nav-btns">
+              <span class="mock-nav-btn">‹</span>
+              <span class="mock-nav-btn">›</span>
+              <span class="mock-nav-btn">↻</span>
+            </div>
+            <div class="mock-address">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search or enter a URL</span>
+            </div>
+            <div class="mock-toolbar-right">
+              <span class="mock-pill">+ New Tab</span>
+            </div>
+          </div>
+          <div class="mock-body">
+            <div class="mock-sidebar">
+              <div class="mock-side-icon" style="--ic:#5865F2" title="Discord">D</div>
+              <div class="mock-side-icon" style="--ic:#9146FF" title="Twitch">T</div>
+              <div class="mock-side-icon active" style="--ic:#FF0000" title="YouTube">Y</div>
+              <div class="mock-side-icon" style="--ic:#25D366" title="WhatsApp">W</div>
+              <div class="mock-side-icon" style="--ic:#1DB954" title="Spotify">S</div>
+              <div class="mock-side-icon add">+</div>
+            </div>
+            <div class="mock-content">
+              <div class="mock-content-inner">
+                <div class="mock-hero-badge">✦ Your browser, your rules</div>
+                <div class="mock-hero-title">Good evening.</div>
+                <div class="mock-search">
+                  <span class="mock-search-icon">🔍</span>
+                  <span>Search the web...</span>
+                </div>
+                <div class="mock-tiles">
+                  <div class="mock-tile"><div class="mock-tile-icon" style="background:#ff000022;color:#ff5a5a">▶</div><span>YouTube</span></div>
+                  <div class="mock-tile"><div class="mock-tile-icon" style="background:#5865f222;color:#8b9aff">💬</div><span>Discord</span></div>
+                  <div class="mock-tile"><div class="mock-tile-icon" style="background:#2ce8c322;color:#2ce8c3">⌘</div><span>GitHub</span></div>
+                  <div class="mock-tile"><div class="mock-tile-icon" style="background:#ff9f4322;color:#ffb36b">✦</div><span>Reddit</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-glow"></div>
+      </div>
+    </section>
+
+    <section class="features section" id="features">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Features</p>
+        <h2>Everything you need.<br /><span class="muted">Nothing you don't.</span></h2>
+        <p class="section-sub">A real desktop browser built on Tauri and Rust — lightweight, private, and designed around you.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" style="--fi:#ff2d95;--fi-bg:rgba(255,45,149,0.12)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <h3>Chrome-style tabs</h3>
+          <p>Familiar tabbed browsing with a clean, native-feeling titlebar. Create, switch, and manage tabs the way you expect.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="--fi:#2ce8c3;--fi-bg:rgba(44,232,195,0.12)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>App sidebar</h3>
+          <p>Pin your favorite sites like Discord, YouTube, or WhatsApp to a sleek sidebar. Add any site you want — one click away.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="--fi:#7b8cff;--fi-bg:rgba(123,140,255,0.12)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Built-in ad blocker</h3>
+          <p>Browse cleaner with a free, built-in ad blocker. No extensions to hunt down — it just works out of the box.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="--fi:#ff9f43;--fi-bg:rgba(255,159,67,0.12)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>Deep customization</h3>
+          <p>Themes, accent colors, wallpapers, density, and more. Make Orbit look and feel exactly how you like it.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="--fi:#ff6b9d;--fi-bg:rgba(255,107,157,0.12)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>Profiles</h3>
+          <p>Separate your worlds. Create profiles with their own settings, tabs, and identity — switch in a click.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="--fi:#6ee7ff;--fi-bg:rgba(110,231,255,0.12)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Lightweight & fast</h3>
+          <p>Powered by Tauri and Rust — not Electron. Small install size, low memory, and native performance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="customize section" id="customize">
+      <div class="customize-layout">
+        <div class="customize-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Customization</p>
+          <h2>Your vibe.<br /><span class="gradient-text">Your browser.</span></h2>
+          <p class="section-sub">Orbit gives you real control over how your browser looks. Pick a theme, set an accent, drop in a wallpaper — make it feel like home.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span><span><strong>Themes</strong> — dark, aurora, sunset, mono and more</span></li>
+            <li><span class="check">✓</span><span><strong>Accent color</strong> — make it pop with your color</span></li>
+            <li><span class="check">✓</span><span><strong>Wallpapers</strong> — set the mood on your new tab</span></li>
+            <li><span class="check">✓</span><span><strong>Density</strong> — compact or spacious, your call</span></li>
+            <li><span class="check">✓</span><span><strong>Search engine</strong> — Google, YouTube, DuckDuckGo, or your own</span></li>
+          </ul>
+        </div>
+        <div class="customize-visual">
+          <div class="theme-card">
+            <div class="theme-card-top">
+              <span class="theme-card-label">Appearance</span>
+              <span class="theme-card-dot"></span>
+            </div>
+            <div class="swatches">
+              <button class="swatch active" data-theme="pink" style="--sw:#ff2d95" aria-label="Pink theme"><span class="swatch-ring"></span></button>
+              <button class="swatch" data-theme="aurora" style="--sw:#2ce8c3" aria-label="Aurora theme"><span class="swatch-ring"></span></button>
+              <button class="swatch" data-theme="sunset" style="--sw:#ff9f43" aria-label="Sunset theme"><span class="swatch-ring"></span></button>
+              <button class="swatch" data-theme="ice" style="--sw:#6ee7ff" aria-label="Ice theme"><span class="swatch-ring"></span></button>
+              <button class="swatch" data-theme="violet" style="--sw:#a78bfa" aria-label="Violet theme"><span class="swatch-ring"></span></button>
+            </div>
+            <div class="mini-preview" id="miniPreview">
+              <div class="mini-bar">
+                <span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
+                <span class="mini-url"></span>
+              </div>
+              <div class="mini-body">
+                <div class="mini-side"></div>
+                <div class="mini-main">
+                  <div class="mini-heading"></div>
+                  <div class="mini-line"></div>
+                  <div class="mini-line short"></div>
+                  <div class="mini-btn"></div>
+                </div>
+              </div>
+            </div>
+            <p class="theme-hint">Try clicking a color ↑</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download section" id="download">
+      <div class="download-card">
+        <div class="download-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Get Orbit</p>
+          <h2>Ready to make it yours?</h2>
+          <p class="section-sub">Download Orbit Browser for your platform. Free, lightweight, and built for people who like their tools personal.</p>
+          <div class="download-actions">
+            <a class="btn btn-primary btn-large" id="downloadBtn" href="#" aria-label="Download Orbit Browser">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="downloadBtnText">Download for Windows</span>
+            </a>
+            <p class="download-note" id="downloadNote">Windows 10/11 · v0.1.0 · Free</p>
+          </div>
+          <div class="download-alt">
+            <span>Also available:</span>
+            <a href="#" class="alt-link" id="altWin">Windows (.exe)</a>
+            <a href="#" class="alt-link" id="altApk">Android (.apk)</a>
+          </div>
+          <p class="download-config-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Hosting on GitHub/Vercel? Set your download links in <code>script.js</code>.
+          </p>
+        </div>
+        <div class="download-visual">
+          <div class="orbit-mark">
+            <div class="orbit-ring ring-1"></div>
+            <div class="orbit-ring ring-2"></div>
+            <div class="orbit-ring ring-3"></div>
+            <img src="assets/icon.png" alt="Orbit Browser logo" class="orbit-core" width="96" height="96" />
+            <div class="orbit-dot dot-a"></div>
+            <div class="orbit-dot dot-b"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/icon.png" alt="" width="28" height="28" />
+      <span>Orbit Browser</span>
+    </div>
+    <p class="footer-tag">Make the browser yours.</p>
+    <p class="footer-copy">© <span id="year"></span> Orbit Browser. Built with Tauri + React.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
